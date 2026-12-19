@@ -1,0 +1,59 @@
+/* Senja Sky Courier — page shell. The game itself is drawn on the canvas;
+   this sheet only centres it, letterboxes it, and styles the fallback text
+   that shows until the module script takes over. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #10182e;
+  overflow: hidden;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(1200px 600px at 50% 18%, #2b3a63 0%, #10182e 62%),
+    #10182e;
+}
+
+#game {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 210, 140, 0.18);
+  background: #87b7d9;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#fallback {
+  position: absolute;
+  max-width: 560px;
+  padding: 24px 28px;
+  color: #ffe9c4;
+  text-align: center;
+  pointer-events: none;
+}
+
+#fallback h1 {
+  margin: 0 0 10px;
+  font-size: 40px;
+  letter-spacing: 0.04em;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.45);
+}
+
+#fallback p { margin: 6px 0; line-height: 1.5; }
+
+body.playing #fallback { display: none; }
+
+@media (max-width: 720px) {
+  #fallback h1 { font-size: 28px; }
+  #game { border-radius: 0; }
+}
